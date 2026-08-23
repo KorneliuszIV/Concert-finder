@@ -1,0 +1,9 @@
+version: '3.8'
+services:
+  scraper:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      # Maps the container's output files to the user's host machine
+      - ./:/app

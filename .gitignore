@@ -1,7 +1,10 @@
 **/secrets.toml
 .env/
 venv/
+.venv/
 env/
+.env
 __pycache__/
 token.txt
-spotify_artists.txt
+spotify_artist.txt
+bands.json

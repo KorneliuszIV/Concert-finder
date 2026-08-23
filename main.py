@@ -179,7 +179,7 @@ def list_the_finds(file_name):
         if show["Band"] in artist_data:
             venue = show["Location"]
             # Geocode and inject coordinates directly into the flat dictionary
-            print(f"Venue: {venue[1]}")
+            print(f"Venue: {venue}")
             coors = geocode_place(venue[1])
             if coors:
                 show["lat"] = coors[0]

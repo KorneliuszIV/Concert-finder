@@ -77,11 +77,7 @@ def get_concerts(pages_to_scroll:int, file_name:str, url:str):
             print("Next page...")
             time.sleep(1)
 
-        d = [{
-            'band': key,
-            "events": value,
-        } for key, value in dates_artists.items()]
-        
+    
         # converting to json
         j = json.dumps(d, indent=4)
         with open(file_name+".json", 'w') as file:

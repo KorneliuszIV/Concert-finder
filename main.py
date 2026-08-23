@@ -182,10 +182,9 @@ def list_the_finds(file_name):
     for show in data_json:
         if show["Band"] in artist_data:
             venue = show["Location"]
-            query = f"{venue}, {city}" if city else venue
             
             # Geocode and inject coordinates directly into the flat dictionary
-            coors = geocode_place(query)
+            coors = geocode_place(venue[1])
             if coors:
                 show["lat"] = coors[0]
                 show["lon"] = coors[1]
@@ -229,30 +228,14 @@ if scrape_button:
         with st.spinner(f"Scraping concerts in {user_city} and cross-referencing artists..."):
             get_concerts(int(num_pages), FILENAME, city_link) 
             results = list_the_finds(FILENAME)
+
         # write results
         if len(results) >0:
             st.success(str(len(results))+ " concerts foound!")
-            flattened_data = []
 
-            # Exctrarting the data from the dictionary to df
-            for band, events in results.items():
-                for event in events:
-                    if len(event) == 3 and event[2] is not None:
-                        date = event[0]
-                        location = event[1]
-                        coords = event[2]
-                        
-                        flattened_data.append({
-                            "Band": band,
-                            "Date": date,
-                            "Location": location,
-                            "lat": coords[0], 
-                            "lon": coords[1]  
-                        })
 
             
-            df = pd.DataFrame(flattened_data)            
-            # Plotting the data
+            df = pd.DataFrame(results)      
             if not df.empty:
                 st.write("### Concert Locations")
                 

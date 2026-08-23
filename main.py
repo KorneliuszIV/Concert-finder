@@ -51,7 +51,7 @@ def get_concerts(pages_to_scroll:int, file_name:str, url:str):
 
         time.sleep(1)
 
-        dates_artists = {}
+        scrapped_events = []
 
         for i in range(pages_to_scroll):
             events = driver.find_elements(By.CSS_SELECTOR, value=".event-listings-element")
@@ -63,10 +63,11 @@ def get_concerts(pages_to_scroll:int, file_name:str, url:str):
                     location = event.find_element(By.CSS_SELECTOR, value="p.location").text
                     event_details = [date, location]
 
-                    if artist in dates_artists:
-                        dates_artists[artist].append(event_details)
-                    else:
-                        dates_artists[artist] = [event_details]
+                    scrapped_events.append({
+                        "Band": artist,
+                        "Date": date,
+                        "Location": location
+                    })
                     
                 except NoSuchElementException:
                     print("Error no such element")
@@ -173,32 +174,25 @@ def list_the_finds(file_name):
     # compiled bands
     with open(file_name+".json", "r") as json_file:
         data_json = json.load(json_file)
+
     # saved artists
     with open("spotify_artist.txt", "r") as txt_file:
         artist_data = txt_file.readlines()
         
     for show in data_json:
-        show_to_compare = show["band"]
-        for artist in artist_data:
-            if artist.strip() == show_to_compare:
-                match = [artist.strip(), show["events"]]
-                results.append(match)
-                # turn the names into geolocations, add them to the final_results list
-                
-
-    # removes the duplicates
-    final_results = {
-    }
-    for result in results:
-        final_results[result[0]] = result[1]
-    for band, event in final_results.items():
-        for n, place in enumerate(event):
-            print(f"PLACE: {place[1]}")
-            # coors as a tuple of lon, lat    
-            coors = geocode_place(place[1])
-            final_results[band][n].append(coors)
-    pprint(final_results)
-    return final_results
+        if show["Band"] in artist_data:
+            venue = show["Location"]
+            query = f"{venue}, {city}" if city else venue
+            
+            # Geocode and inject coordinates directly into the flat dictionary
+            coors = geocode_place(query)
+            if coors:
+                show["lat"] = coors[0]
+                show["lon"] = coors[1]
+                results.append(show)
+    
+    pprint(results)
+    return results
                 
 
 user_city = None

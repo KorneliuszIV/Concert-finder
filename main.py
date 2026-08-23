@@ -61,7 +61,6 @@ def get_concerts(pages_to_scroll:int, file_name:str, url:str):
                 try:
                     artist = (event.find_element(By.CSS_SELECTOR, value="p.artists")).text
                     location = event.find_element(By.CSS_SELECTOR, value="p.location").text
-                    event_details = [date, location]
 
                     scrapped_events.append({
                         "Band": artist,
@@ -80,7 +79,7 @@ def get_concerts(pages_to_scroll:int, file_name:str, url:str):
         # converting to json
         
         j = json.dumps(scrapped_events, indent=4)
-        
+
         with open(file_name+".json", 'w') as file:
             file.write(j)
         print("JSON dumped")
@@ -174,13 +173,13 @@ def list_the_finds(file_name):
 
     # saved artists
     with open("spotify_artist.txt", "r") as txt_file:
-        artist_data = txt_file.readlines()
+        artist_data = {line.strip() for line in txt_file}
         
     for show in data_json:
         if show["Band"] in artist_data:
             venue = show["Location"]
-            
             # Geocode and inject coordinates directly into the flat dictionary
+            print(f"Venue: {venue[1]}")
             coors = geocode_place(venue[1])
             if coors:
                 show["lat"] = coors[0]

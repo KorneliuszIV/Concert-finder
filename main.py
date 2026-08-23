@@ -180,7 +180,7 @@ def list_the_finds(file_name):
             venue = show["Location"]
             # Geocode and inject coordinates directly into the flat dictionary
             print(f"Venue: {venue}")
-            coors = geocode_place(venue[1])
+            coors = geocode_place(venue)
             if coors:
                 show["lat"] = coors[0]
                 show["lon"] = coors[1]

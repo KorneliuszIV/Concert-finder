@@ -234,7 +234,7 @@ if scrape_button:
             if not df.empty:
                 st.write("### Concert Locations")
                 
-                # 1. Define the scatterplot layer
+                # Define the scatterplot layer
                 layer = pdk.Layer(
                     "ScatterplotLayer",
                     data=df,
@@ -246,7 +246,7 @@ if scrape_button:
                     auto_highlight=True # Makes the dot glow when hovered
                 )
 
-                # 2. Set the initial camera view 
+                # Set the initial camera view 
                 # (We calculate the mean lat/lon to automatically center the map on your data)
                 view_state = pdk.ViewState(
                     latitude=df["lat"].mean(),
@@ -255,7 +255,7 @@ if scrape_button:
                     pitch=0,
                 )
                 
-                # 3. Create the deck and define the custom tooltip using HTML
+                # Create the deck and define the custom tooltip using HTML
                 deck = pdk.Deck(
                     layers=[layer],
                     initial_view_state=view_state,

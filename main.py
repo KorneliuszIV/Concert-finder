@@ -24,8 +24,7 @@ FILENAME="bands"
 def get_concerts(pages_to_scroll:int, file_name:str, url:str):
     print("GETTING CONCERTS")
     #   UNCOMMENT FOR DOCKER   
-    # service = Service(executable_path="/usr/bin/chromedriver")
-    # service = Service(executable_path="/home/soup/.cache/selenium/chromedriver/linux64/150.0.7871.124/chromedriver")  
+    service = Service(executable_path="/usr/bin/chromedriver")
     options = webdriver.ChromeOptions()
     options.add_argument("--no-sandbox")
     options.add_argument("--disable-dev-shm-usage")

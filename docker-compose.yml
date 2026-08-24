@@ -4,6 +4,8 @@ services:
     build: .
     env_file:
       - .env
+    ports:
+      - "8501:8501"
     volumes:
       # Maps the container's output files to the user's host machine
       - ./:/app
